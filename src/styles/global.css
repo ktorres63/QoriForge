@@ -138,13 +138,12 @@
   */
   @media (prefers-reduced-motion: no-preference) {
     html.js [data-reveal],
-    html.js [data-hero],
-    html.js [data-hero-motif] {
+    html.js [data-hero] {
       opacity: 0;
     }
 
     html.js .hero-line > span {
-      transform: translateY(110%);
+      transform: translateY(120%);
     }
   }
 

@@ -18,41 +18,18 @@ function initAnimations(): void {
 
   // Entrada del hero y revelados al hacer scroll (solo con movimiento permitido)
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    const heroSection = document.querySelector("#inicio");
     const lines = gsap.utils.toArray<HTMLElement>(".hero-line > span");
     const items = gsap.utils.toArray<HTMLElement>("[data-hero]");
-    const motif = document.querySelector<HTMLElement>("[data-hero-motif]");
 
-    if (heroSection && lines.length > 0) {
+    if (lines.length > 0) {
       const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      hero
-        .fromTo(lines, { y: 0, yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.12 })
-        .fromTo(
-          items,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
-          "-=0.7",
-        );
-
-      if (motif) {
-        // El motivo andino se dibuja trazo a trazo mientras aparece
-        const paths = gsap.utils.toArray<SVGPathElement>(motif.querySelectorAll(".motif-path"));
-        paths.forEach((path) => {
-          const length = path.getTotalLength();
-          gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
-        });
-        hero
-          .fromTo(motif, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.2)
-          .to(paths, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", stagger: 0.15 }, 0.2);
-
-        // Desplazamiento suave del motivo al hacer scroll
-        gsap.to(motif, {
-          yPercent: 12,
-          ease: "none",
-          scrollTrigger: { trigger: heroSection, start: "top top", end: "bottom top", scrub: true },
-        });
-      }
+      hero.fromTo(lines, { y: 0, yPercent: 120 }, { yPercent: 0, duration: 1.1, stagger: 0.12 }).fromTo(
+        items,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
+        "-=0.7",
+      );
     }
 
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {

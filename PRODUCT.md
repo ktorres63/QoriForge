@@ -45,18 +45,21 @@ Restricciones y hechos pendientes:
 ## Brand Commitments
 
 - Nombre: QoriForge.
-- Logo original: `public/LogoQoriForge.jpg`. Debe usarse sin recrearlo, sustituirlo ni deformarlo, conservando sus proporciones.
+- Logo original: `public/LogoQoriForge.png`. Debe usarse sin recrearlo, sustituirlo ni deformarlo, conservando sus proporciones.
 - Paleta declarada: fondo principal `#111214`, fondo secundario `#191A1D`, texto principal `#F5F3EF`, texto secundario `#A3A3A3`, acento dorado `#B8944E` y bordes sutiles `rgba(255,255,255,0.10)`.
 - Dirección visual: oscura, sofisticada, minimalista, con dorado usado con moderación y geometría andina sutil.
+- Referencia vinculante para el Hero: tipografía y composición del Hero de Hanusek Studio (Inter Tight, Inter y Geist Mono), adaptadas a la paleta, el contenido y la geometría andina de QoriForge.
 - Voz: profesional, técnica, innovadora, clara y orientada a generar confianza.
 - Identidad andina presente como marco cultural, no como reclamo cultural no verificado.
 
 ## Evidence on Hand
 
 - `AGENTS.md`: objetivos del proyecto, stack, paleta, reglas de marca y directrices de calidad.
-- `public/LogoQoriForge.jpg`: logo original proporcionado.
+- `public/LogoQoriForge.png`: logo original proporcionado.
+- `public/LogoQoriForge-light.png`: variante blanca del logo para fondos oscuros.
+- `public/favicon-light.png`: favicon cuadrado derivado de la variante blanca.
 - `src/`: implementación existente con Hero, Servicios, Proceso, Stack, Estudio, Contacto y fondo de partículas interactivo.
-- `public/videoQoriForge.mp4`: recurso disponible cuyo uso todavía no está confirmado.
+- `public/videoQoriForge.mp4`: video de marca usado como pieza lateral del Hero, con póster generado desde el propio video.
 - No existen pruebas sociales, casos de estudio, métricas de rendimiento propias ni contenido de clientes reales en el repositorio.
 
 ## Product Principles
@@ -78,4 +81,3 @@ La web debe funcionar en escritorio, tablet y móvil, seguir buenas prácticas d
 - Servicios adicionales que realmente se ofrecen.
 - Casos de estudio, testimonios u otra prueba social real.
 - Precios, plazos y condiciones comerciales.
-- Uso previsto de `public/videoQoriForge.mp4`.

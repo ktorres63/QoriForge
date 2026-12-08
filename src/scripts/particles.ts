@@ -173,7 +173,7 @@ function initParticles(): () => void {
     selected.color.toArray(colors, i * 3);
 
     const isAccent = selected.color.equals(palette[2].color);
-    sizes[i] = isAccent ? 2.4 + Math.random() * 2.4 : 1.4 + Math.random() * 2.4;
+    sizes[i] = isAccent ? 5 + Math.random() * 4.5 : 1.9 + Math.random() * 3.2;
     alphas[i] = isAccent ? 0.24 + Math.random() * 0.26 : 0.12 + Math.random() * 0.26;
     phases[i] = Math.random() * Math.PI * 2;
   }
