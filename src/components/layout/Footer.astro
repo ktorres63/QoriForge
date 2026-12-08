@@ -1,0 +1,49 @@
+---
+import Logo from "../ui/Logo.astro";
+import { NAV_LINKS, SITE } from "../../consts";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative border-t border-line">
+  <div class="andean-band absolute top-0 left-1/2 w-48 -translate-x-1/2 -translate-y-1/2 bg-night" aria-hidden="true"></div>
+
+  <div class="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <a href="#inicio" class="inline-flex items-center gap-3 font-semibold tracking-tight">
+        <Logo class="h-11 w-11" />
+        <span>{SITE.name}</span>
+      </a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-ash">
+        Desarrollo web con precisión de ingeniería e identidad andina.
+      </p>
+    </div>
+
+    <nav aria-label="Pie de página" class="flex flex-col items-start gap-3 text-sm">
+      <p class="eyebrow">Navegación</p>
+      {
+        NAV_LINKS.map((link) => (
+          <a href={link.href} class="text-ash transition-colors duration-300 hover:text-cream">
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="#contacto" class="text-ash transition-colors duration-300 hover:text-cream">Contacto</a>
+    </nav>
+
+    <div class="flex flex-col items-start gap-3 text-sm">
+      <p class="eyebrow">Contacto</p>
+      <a href={`mailto:${SITE.email}`} class="text-ash transition-colors duration-300 hover:text-cream">
+        {SITE.email}
+      </a>
+      <a href="#inicio" class="text-ash transition-colors duration-300 hover:text-cream">Volver arriba ↑</a>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="container-x flex flex-col gap-2 py-6 text-xs text-ash sm:flex-row sm:justify-between">
+      <p>© {year} {SITE.name}. Todos los derechos reservados.</p>
+      <p>Hecho con Astro, Tailwind CSS y GSAP.</p>
+    </div>
+  </div>
+</footer>

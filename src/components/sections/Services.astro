@@ -1,0 +1,75 @@
+---
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const services = [
+  {
+    icon: "layout",
+    title: "Sitios web corporativos",
+    text: "Presencia digital a medida para marcas y empresas: clara, rápida y fácil de mantener.",
+    tags: ["Astro", "SEO técnico", "CMS"],
+  },
+  {
+    icon: "bolt",
+    title: "Landing pages",
+    text: "Páginas de alto impacto para lanzamientos y campañas, pensadas para convertir.",
+    tags: ["Animación", "Conversión", "Analítica"],
+  },
+  {
+    icon: "grid",
+    title: "Aplicaciones web",
+    text: "Herramientas y paneles a medida, desde el primer prototipo hasta el producto en producción.",
+    tags: ["TypeScript", "APIs", "Dashboards"],
+  },
+  {
+    icon: "layers",
+    title: "Diseño de producto",
+    text: "Interfaces claras y accesibles: wireframes, sistemas de diseño y prototipos navegables.",
+    tags: ["UI/UX", "Design systems", "Accesibilidad"],
+  },
+  {
+    icon: "gauge",
+    title: "Rendimiento y SEO técnico",
+    text: "Core Web Vitals, accesibilidad y SEO técnico para que tu sitio rinda y se encuentre.",
+    tags: ["Core Web Vitals", "A11y", "SEO"],
+  },
+  {
+    icon: "shield",
+    title: "Mantenimiento y soporte",
+    text: "Actualizaciones, seguridad y mejoras continuas para que tu producto siga evolucionando.",
+    tags: ["Actualizaciones", "Seguridad", "Soporte"],
+  },
+] as const;
+---
+
+<section id="servicios" class="py-24 sm:py-32" aria-labelledby="servicios-title">
+  <div class="container-x">
+    <SectionHeading id="servicios-title" eyebrow="Servicios">
+      <Fragment slot="title">Todo lo que tu producto digital necesita.</Fragment>
+      <Fragment slot="lead">
+        Del concepto al lanzamiento y más allá: un solo equipo responsable de cada detalle.
+      </Fragment>
+    </SectionHeading>
+
+    <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+      {
+        services.map((service, index) => (
+          <li class="card flex flex-col" data-reveal data-reveal-delay={(index * 0.06).toFixed(2)}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-lg border border-line text-gold">
+              <Icon name={service.icon} />
+            </span>
+            <h3 class="mt-6 text-xl font-semibold tracking-tight">{service.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">{service.text}</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-6">
+              {service.tags.map((tag) => (
+                <li class="rounded-full border border-line px-3 py-1 font-mono text-[11px] tracking-wider text-ash">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

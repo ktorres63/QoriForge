@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* =============================================================
+   QoriForge · Design tokens
+   Paleta y directrices visuales definidas en AGENTS.md
+   ============================================================= */
+@theme {
+  --color-night: #111214; /* Fondo principal */
+  --color-night-2: #191a1d; /* Fondo secundario */
+  --color-cream: #f5f3ef; /* Texto principal */
+  --color-ash: #a3a3a3; /* Texto secundario */
+  --color-gold: #b8944e; /* Acento */
+  --color-line: rgba(255, 255, 255, 0.1); /* Bordes sutiles */
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa el alto del header fijo al navegar por anclas */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-night);
+    color: var(--color-cream);
+    isolation: isolate;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  html.menu-open {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Contenedor de página */
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Etiqueta de sección */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase text-gold;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-gold;
+  }
+
+  /* Botones */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium tracking-wide transition-colors duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-gold text-night hover:bg-cream;
+  }
+
+  .btn-ghost {
+    @apply border border-line text-cream hover:border-gold hover:text-gold;
+  }
+
+  /* Tarjetas */
+  .card {
+    @apply rounded-2xl border border-line bg-night-2 p-6 transition-colors duration-300 hover:border-gold/50;
+  }
+
+  /* Campos de formulario */
+  .field {
+    @apply w-full border-b border-line bg-transparent py-3 text-cream transition-colors duration-300 placeholder:text-ash/60 focus:border-gold focus:outline-none;
+  }
+
+  /* Enlace para saltar al contenido */
+  .skip-link {
+    @apply fixed top-4 left-4 z-[100] -translate-y-24 rounded-full bg-gold px-4 py-2 text-sm font-medium text-night transition-transform duration-200 focus:translate-y-0;
+  }
+
+  /* Línea de título del hero (máscara para la animación) */
+  .hero-line {
+    @apply block overflow-hidden;
+  }
+
+  .hero-line > span {
+    @apply block;
+  }
+
+  /* Banda geométrica andina (rombos escalonados) */
+  .andean-band {
+    height: 1.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='-24 -12 48 24'%3E%3Cpath d='M-7-10H7V-5H14V5H7V10H-7V5H-14V-5Z' fill='none' stroke='%23B8944E' stroke-opacity='0.35'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+
+  /* Menú móvil: transición discreta al mostrarse u ocultarse */
+  #site-menu {
+    transition:
+      opacity 0.25s ease,
+      translate 0.25s ease,
+      display 0.25s allow-discrete;
+  }
+
+  #site-menu[hidden] {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+
+  @starting-style {
+    #site-menu:not([hidden]) {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  /*
+    Estados iniciales para las animaciones de GSAP.
+    Solo se aplican si JavaScript está activo (clase "js" añadida en <head>)
+    y si el usuario acepta movimiento. GSAP anima desde estos estados.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js [data-reveal],
+    html.js [data-hero],
+    html.js [data-hero-motif] {
+      opacity: 0;
+    }
+
+    html.js .hero-line > span {
+      transform: translateY(110%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    #site-menu {
+      transition: none;
+    }
+  }
+}

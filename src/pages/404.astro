@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Logo from "../components/ui/Logo.astro";
+import ButtonLink from "../components/ui/ButtonLink.astro";
+---
+
+<Layout title="Página no encontrada · QoriForge" description="La página que buscas no existe.">
+  <main id="contenido" class="flex min-h-dvh flex-col items-center justify-center px-5 text-center">
+    <Logo alt="QoriForge" class="h-20 w-20" />
+    <p class="eyebrow mt-10">Error 404</p>
+    <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+      Esta página aún no está forjada.
+    </h1>
+    <p class="mt-5 max-w-md leading-relaxed text-ash">
+      La dirección que buscas no existe o cambió de lugar.
+    </p>
+    <div class="mt-10">
+      <ButtonLink href="/">Volver al inicio</ButtonLink>
+    </div>
+  </main>
+</Layout>

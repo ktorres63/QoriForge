@@ -1,0 +1,159 @@
+---
+import Logo from "../ui/Logo.astro";
+import { NAV_LINKS, SITE } from "../../consts";
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 data-[scrolled=true]:border-b data-[scrolled=true]:border-line data-[scrolled=true]:bg-night/80 data-[scrolled=true]:backdrop-blur-md"
+>
+  <div class="container-x flex h-16 items-center justify-between gap-6">
+    <a href="#inicio" class="flex items-center gap-3 font-semibold tracking-tight">
+      <Logo class="h-9 w-9" />
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-8 md:flex">
+      {
+        NAV_LINKS.map((link) => (
+          <a href={link.href} class="text-sm text-ash transition-colors duration-300 hover:text-cream">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#contacto" class="btn btn-ghost hidden min-h-10 px-5 md:inline-flex">Hablemos</a>
+      <button
+        id="menu-button"
+        type="button"
+        class="relative flex h-11 w-11 items-center justify-center md:hidden"
+        aria-expanded="false"
+        aria-controls="site-menu"
+        aria-label="Menú"
+      >
+        <span class="relative block h-3.5 w-5" aria-hidden="true">
+          <span class="menu-bar top-0"></span>
+          <span class="menu-bar bottom-0"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="site-menu"
+    hidden
+    class="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-night/95 backdrop-blur-md md:hidden"
+  >
+    <nav aria-label="Menú" class="container-x flex flex-col pt-4 pb-10">
+      {
+        NAV_LINKS.map((link) => (
+          <a href={link.href} class="border-b border-line py-4 text-2xl font-medium tracking-tight">
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="#contacto" class="btn btn-primary mt-8">Hablemos</a>
+      <a href={`mailto:${SITE.email}`} class="mt-6 text-sm text-ash transition-colors duration-300 hover:text-cream">
+        {SITE.email}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Icono del botón de menú: dos barras que forman una "X" al abrir */
+  .menu-bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition:
+      transform 0.3s ease,
+      top 0.3s ease;
+  }
+
+  [aria-expanded="true"] .menu-bar {
+    top: calc(50% - 0.75px);
+  }
+
+  [aria-expanded="true"] .menu-bar:first-child {
+    transform: rotate(45deg);
+  }
+
+  [aria-expanded="true"] .menu-bar:last-child {
+    transform: rotate(-45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-bar {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById("site-header");
+  const button = document.getElementById("menu-button");
+  const menu = document.getElementById("site-menu");
+
+  if (header && button && menu) {
+    // Fondo del header al hacer scroll
+    let ticking = false;
+    const updateHeader = () => {
+      header.dataset.scrolled = String(window.scrollY > 8);
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
+    updateHeader();
+
+    // Menú móvil
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      document.documentElement.classList.toggle("menu-open", open);
+    };
+
+    button.addEventListener("click", () => setOpen(menu.hidden));
+
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (menu.hidden) return;
+
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.focus();
+        return;
+      }
+
+      // Mantiene el foco dentro del menú mientras está abierto
+      if (event.key === "Tab") {
+        const focusable = [button, ...menu.querySelectorAll<HTMLElement>("a[href]")];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+</script>

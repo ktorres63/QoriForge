@@ -1,0 +1,53 @@
+---
+/**
+ * Fondo interactivo de partículas.
+ * Se coloca detrás de todo el contenido y no captura eventos del puntero.
+ */
+---
+
+<div class="particle-background" aria-hidden="true">
+  <canvas id="particle-canvas"></canvas>
+</div>
+
+<style>
+  .particle-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle-background canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Alternativa estática y ligera si el navegador no puede crear un contexto WebGL. */
+  .particle-background--fallback {
+    background-image: radial-gradient(
+      circle,
+      rgba(184, 148, 78, 0.16) 0.7px,
+      transparent 0.8px
+    );
+    background-size: 34px 34px;
+  }
+</style>
+
+<script>
+  // Three.js se carga después del primer render para no bloquear la página.
+  const mountParticles = () => {
+    import("../../scripts/particles").catch(() => {
+      document
+        .querySelector(".particle-background")
+        ?.classList.add("particle-background--fallback");
+    });
+  };
+
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(mountParticles, { timeout: 1200 });
+  } else {
+    window.setTimeout(mountParticles, 0);
+  }
+</script>

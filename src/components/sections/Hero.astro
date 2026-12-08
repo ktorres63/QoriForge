@@ -1,0 +1,81 @@
+---
+import ButtonLink from "../ui/ButtonLink.astro";
+import Icon from "../ui/Icon.astro";
+
+/** Rombo escalonado andino (tres niveles), centrado en el origen. */
+const steppedDiamond =
+  "M-20-60H20V-40H40V-20H60V20H40V40H20V60H-20V40H-40V20H-60V-20H-40V-40H-20Z";
+
+const principles = [
+  { title: "Rendimiento", text: "Tiempos de carga cortos y Core Web Vitals en verde." },
+  { title: "Accesibilidad", text: "Interfaces usables por todas las personas, en cualquier dispositivo." },
+  { title: "Código mantenible", text: "Componentes claros y documentados, fáciles de evolucionar." },
+];
+---
+
+<section
+  id="inicio"
+  class="relative flex min-h-svh items-center overflow-hidden pt-28 pb-16 sm:pt-32 lg:pb-20"
+  aria-labelledby="hero-title"
+>
+  <!-- Motivo geométrico andino, decorativo -->
+  <svg
+    data-hero-motif
+    aria-hidden="true"
+    viewBox="-100 -100 200 200"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1"
+    class="pointer-events-none absolute top-[62%] right-[-35%] h-[min(90vw,420px)] w-[min(90vw,420px)] text-gold opacity-40 sm:top-20 sm:right-[-6%] sm:h-[min(44vw,380px)] sm:w-[min(44vw,380px)] sm:opacity-80 lg:top-1/2 lg:right-[-8%] lg:h-[min(50vw,640px)] lg:w-[min(50vw,640px)] lg:-translate-y-1/2 lg:opacity-100"
+  >
+    <path class="motif-path" d={steppedDiamond} stroke-opacity="0.3" vector-effect="non-scaling-stroke"></path>
+    <path
+      class="motif-path"
+      d={steppedDiamond}
+      transform="scale(0.66)"
+      stroke-opacity="0.22"
+      vector-effect="non-scaling-stroke"></path>
+    <path
+      class="motif-path"
+      d={steppedDiamond}
+      transform="scale(0.33)"
+      stroke-opacity="0.16"
+      vector-effect="non-scaling-stroke"></path>
+  </svg>
+
+  <div class="container-x relative">
+    <p class="eyebrow" data-hero>Desarrollo web · Estudio digital</p>
+
+    <h1
+      id="hero-title"
+      class="mt-6 max-w-4xl text-[2.75rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl xl:text-[4.25rem]"
+    >
+      <span class="hero-line"><span>Forjamos experiencias</span></span>
+      <span class="hero-line"><span>digitales que <em class="not-italic text-gold">perduran</em>.</span></span>
+    </h1>
+
+    <p class="mt-7 max-w-xl text-lg leading-relaxed text-ash" data-hero>
+      QoriForge diseña, construye y cuida sitios y aplicaciones web rápidos, accesibles y hechos a
+      medida. Ingeniería precisa, diseño con identidad andina.
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-4" data-hero>
+      <ButtonLink href="#contacto">
+        Cuéntanos tu proyecto
+        <Icon name="arrow" class="h-4 w-4" />
+      </ButtonLink>
+      <ButtonLink href="#servicios" variant="ghost">Ver servicios</ButtonLink>
+    </div>
+
+    <dl class="mt-16 grid gap-8 border-t border-line pt-8 sm:grid-cols-3" data-hero>
+      {
+        principles.map((item) => (
+          <div>
+            <dt class="font-mono text-xs tracking-[0.18em] uppercase text-gold">{item.title}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ash">{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

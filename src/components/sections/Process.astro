@@ -1,0 +1,51 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const steps = [
+  { title: "Descubrir", text: "Escuchamos tus objetivos, tu audiencia y tu contexto para definir el problema real." },
+  { title: "Diseñar", text: "Convertimos las ideas en arquitectura, wireframes y una identidad visual coherente." },
+  { title: "Forjar", text: "Escribimos código limpio y componentizado, revisado y probado en cada etapa." },
+  { title: "Pulir", text: "Optimizamos rendimiento, accesibilidad y detalles visuales hasta el último píxel." },
+  { title: "Lanzar y cuidar", text: "Publicamos, medimos y mantenemos tu producto para que siga evolucionando." },
+];
+---
+
+<section id="proceso" class="relative border-t border-line py-24 sm:py-32" aria-labelledby="proceso-title">
+  <div class="andean-band absolute top-0 left-1/2 w-48 -translate-x-1/2 -translate-y-1/2 bg-night" aria-hidden="true"></div>
+
+  <div class="container-x">
+    <SectionHeading id="proceso-title" eyebrow="Proceso">
+      <Fragment slot="title">Un proceso claro, de la idea al lanzamiento.</Fragment>
+      <Fragment slot="lead">
+        Forjar lleva tiempo, pero con un método cada etapa avanza con propósito.
+      </Fragment>
+    </SectionHeading>
+
+    <div class="relative mt-16 sm:mt-20">
+      <!-- Línea de progreso (escritorio) -->
+      <div class="absolute top-0 right-0 left-0 hidden h-px bg-line md:block" aria-hidden="true">
+        <div class="process-fill absolute inset-y-0 left-0 w-full bg-gold"></div>
+      </div>
+
+      <ol class="grid gap-10 md:grid-cols-5 md:gap-6">
+        {
+          steps.map((step, index) => (
+            <li
+              class="relative border-l border-line pl-8 md:border-l-0 md:pt-8 md:pl-0"
+              data-reveal
+              data-reveal-delay={(index * 0.08).toFixed(2)}
+            >
+              <span
+                class="absolute top-1 left-[-5px] h-2 w-2 rotate-45 border border-gold bg-night md:top-[-5px] md:left-0"
+                aria-hidden="true"
+              />
+              <span class="font-mono text-xs tracking-[0.18em] text-gold">0{index + 1}</span>
+              <h3 class="mt-2 text-xl font-semibold tracking-tight">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ash">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

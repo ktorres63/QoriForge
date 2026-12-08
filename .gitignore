@@ -22,3 +22,42 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# agentes y asistentes locales
+.agents/
+.agent/
+.claude/
+.opencode/
+.cursor/
+.codex/
+.gemini/
+.windsurf/
+.continue/
+.roo/
+.cline/
+.aider*
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+CODEX.md
+.cursorrules
+.windsurfrules
+.clinerules
+.github/copilot-instructions.md
+.github/agents/
+.github/skills/
+.github/instructions/
+
+# skills
+skills/
+.skills/
+skills-lock.json
+
+# referencias locales
+www.hanusek.com/

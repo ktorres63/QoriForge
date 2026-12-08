@@ -1,0 +1,96 @@
+---
+import ButtonLink from "../ui/ButtonLink.astro";
+import Icon from "../ui/Icon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import { SITE } from "../../consts";
+
+const tips = ["Qué quieres conseguir con el proyecto", "Tu plazo y tu presupuesto orientativo", "Referencias que te gusten o que no"];
+---
+
+<section id="contacto" class="relative border-t border-line bg-night-2/80 py-24 sm:py-32" aria-labelledby="contacto-title">
+  <div class="andean-band absolute top-0 left-1/2 w-48 -translate-x-1/2 -translate-y-1/2 bg-night-2/80" aria-hidden="true"></div>
+
+  <div class="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+    <div>
+      <SectionHeading id="contacto-title" eyebrow="Contacto">
+        <Fragment slot="title">¿Tienes un proyecto en mente?</Fragment>
+        <Fragment slot="lead">
+          Cuéntanos qué necesitas y hablemos de cómo hacerlo realidad.
+        </Fragment>
+      </SectionHeading>
+
+      <div class="mt-10 space-y-6" data-reveal>
+        <ButtonLink href={`mailto:${SITE.email}`}>
+          <Icon name="mail" class="h-4 w-4" />
+          {SITE.email}
+        </ButtonLink>
+        <div>
+          <p class="font-mono text-xs tracking-[0.18em] uppercase text-gold">Para agilizar, incluye</p>
+          <ul class="mt-4 space-y-2 text-sm text-ash">
+            {
+              tips.map((tip) => (
+                <li class="flex gap-3">
+                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <span>{tip}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <form
+      id="contact-form"
+      class="rounded-2xl border border-line p-6 sm:p-8"
+      data-email={SITE.email}
+      data-reveal
+      data-reveal-delay="0.1"
+    >
+      <div class="grid gap-7 sm:grid-cols-2">
+        <label class="flex flex-col gap-2">
+          <span class="font-mono text-xs tracking-[0.18em] uppercase text-ash">Nombre</span>
+          <input class="field" type="text" name="name" autocomplete="name" required />
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="font-mono text-xs tracking-[0.18em] uppercase text-ash">Correo</span>
+          <input class="field" type="email" name="email" autocomplete="email" required />
+        </label>
+        <label class="flex flex-col gap-2 sm:col-span-2">
+          <span class="font-mono text-xs tracking-[0.18em] uppercase text-ash">Tu proyecto</span>
+          <textarea class="field min-h-32 resize-y" name="message" rows="4" required></textarea>
+        </label>
+      </div>
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <button type="submit" class="btn btn-primary">
+          Enviar mensaje
+          <Icon name="arrow" class="h-4 w-4" />
+        </button>
+        <p class="text-xs text-ash">Al enviar se abrirá tu aplicación de correo con el mensaje listo.</p>
+      </div>
+      <p id="contact-status" class="mt-4 min-h-5 text-sm text-ash" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("contact-status");
+
+  if (form && status) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const message = String(data.get("message") ?? "").trim();
+      const to = form.dataset.email ?? "";
+
+      const subject = encodeURIComponent(`Proyecto web — ${name}`);
+      const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+
+      status.textContent = `Abriendo tu aplicación de correo. Si no se abre, escríbenos a ${to}.`;
+    });
+  }
+</script>

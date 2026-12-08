@@ -1,0 +1,54 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const values = [
+  {
+    title: "Precisión",
+    text: "Ingeniería seria: código limpio, pruebas y rendimiento medible en cada entrega.",
+  },
+  {
+    title: "Identidad",
+    text: "Diseño con raíces andinas, expresado con sutileza, jerarquía y criterio.",
+  },
+  {
+    title: "Confianza",
+    text: "Comunicación clara, alcances definidos y soporte cercano después del lanzamiento.",
+  },
+];
+---
+
+<section id="estudio" class="border-t border-line py-24 sm:py-32" aria-labelledby="estudio-title">
+  <div class="container-x grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+    <div>
+      <p class="eyebrow" data-reveal>El estudio</p>
+      <h2
+        id="estudio-title"
+        class="mt-6 text-2xl leading-snug font-medium tracking-tight text-balance sm:text-3xl lg:text-[2.4rem]"
+        data-reveal
+      >
+        <em class="not-italic text-gold">Qori</em> significa <em class="not-italic text-gold">oro</em> en
+        quechua. <em class="not-italic text-gold">Forge</em>, forjar. Creemos que el buen software se
+        forja: con paciencia, precisión y respeto por el material.
+      </h2>
+      <p class="mt-8 max-w-xl leading-relaxed text-ash" data-reveal data-reveal-delay="0.1">
+        Cada proyecto empieza escuchando y termina con un producto que funciona, mide bien y
+        representa a quien lo encarga. Ni plantillas repetidas ni adornos vacíos: decisiones
+        deliberadas en cada línea de código y en cada píxel.
+      </p>
+    </div>
+
+    <ul class="flex flex-col gap-8 self-center">
+      {
+        values.map((value, index) => (
+          <li class="grid grid-cols-[auto_1fr] gap-5 border-t border-line pt-6" data-reveal data-reveal-delay={(index * 0.08).toFixed(2)}>
+            <span class="mt-1.5 h-2.5 w-2.5 rotate-45 bg-gold" aria-hidden="true" />
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight">{value.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ash">{value.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

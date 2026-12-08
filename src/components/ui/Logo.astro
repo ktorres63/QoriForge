@@ -1,0 +1,27 @@
+---
+/**
+ * Marca de QoriForge.
+ * Usa siempre el logo original (public/LogoQoriForge.jpg) sin alterarlo:
+ * al ser un JPG con fondo blanco, se muestra dentro de una tesela clara y,
+ * gracias a `object-fit: cover` centrado, solo se recorta el margen vacío
+ * para que la "Q" conserve sus proporciones.
+ */
+interface Props {
+  /** Texto alternativo. Vacío cuando el nombre de la marca ya está junto al logo. */
+  alt?: string;
+  class?: string;
+}
+
+const { alt = "", class: className = "h-10 w-10" } = Astro.props;
+---
+
+<span class={`inline-flex shrink-0 overflow-hidden rounded-lg bg-white ${className}`}>
+  <img
+    src="/LogoQoriForge.jpg"
+    alt={alt}
+    width="784"
+    height="1168"
+    class="h-full w-full object-cover"
+    decoding="async"
+  />
+</span>

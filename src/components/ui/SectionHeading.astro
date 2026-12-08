@@ -1,0 +1,26 @@
+---
+interface Props {
+  eyebrow: string;
+  /** id del <h2>, para enlazar la sección con aria-labelledby. */
+  id?: string;
+  align?: "left" | "center";
+  class?: string;
+}
+
+const { eyebrow, id, align = "left", class: className } = Astro.props;
+const hasLead = Astro.slots.has("lead");
+---
+
+<div
+  class:list={["max-w-2xl", align === "center" && "mx-auto text-center", className]}
+  data-reveal
+>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2
+    id={id}
+    class="mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
+  >
+    <slot name="title" />
+  </h2>
+  {hasLead && <p class="mt-5 text-lg leading-relaxed text-ash"><slot name="lead" /></p>}
+</div>
