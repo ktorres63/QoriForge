@@ -81,8 +81,8 @@ Use the following color palette as the foundation:
 | Subtle borders | `rgba(255,255,255,0.10)` |
 
 Brand Assets
-Main logo: public/LogoQoriForge.png
-Light logo (dark backgrounds): public/LogoQoriForge-light.png
+Main logo: public/images/brand/logo-qoriforge.png
+Light logo (dark backgrounds): public/images/brand/logo-qoriforge-light.png
 Always use the existing logo asset when displaying the QoriForge brand.
 Do not recreate, replace, or modify the original logo.
 Preserve its original proportions and aspect ratio.

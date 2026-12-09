@@ -1,0 +1,61 @@
+---
+import "../../styles/fonts.css";
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  subtitle: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+}
+
+const { title, subtitle, image, imageAlt, href } = Astro.props;
+const isExternal = href.startsWith("http");
+---
+
+<a
+  href={href}
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  class="group relative block aspect-square overflow-hidden rounded-2xl border border-line bg-night-2 transition-colors duration-300 hover:border-gold/40 md:aspect-[4/3]"
+  aria-label={`Visitar el proyecto ${title}`}
+>
+  <div class="absolute inset-0 flex items-center justify-center px-4 pt-4 pb-36 sm:pb-40">
+    <img
+      src={image}
+      alt={imageAlt}
+      loading="lazy"
+      decoding="async"
+      class="max-h-full w-full object-contain object-top transition-transform duration-700 group-hover:scale-[1.03]"
+    />
+  </div>
+
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night via-night/85 to-transparent"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+    <h3 class="project-title text-2xl font-semibold tracking-tight text-cream sm:text-3xl">
+      {title}
+    </h3>
+    <p class="project-copy mt-2 text-sm text-ash">{subtitle}</p>
+
+    <span class="project-copy mt-5 inline-flex items-center gap-2 text-sm font-medium text-gold transition-colors duration-300 group-hover:text-cream">
+      Visitar web
+      <Icon name="arrow" class="h-4 w-4 -rotate-45" />
+    </span>
+  </div>
+</a>
+
+<style>
+  .project-title {
+    font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  }
+
+  .project-copy {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+</style>

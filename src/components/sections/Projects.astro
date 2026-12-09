@@ -1,29 +1,55 @@
 ---
 import ButtonLink from "../ui/ButtonLink.astro";
-import ProjectCard from "../ui/ProjectCard.astro";
+import CardProject from "../ui/CardProject.astro";
+import Icon from "../ui/Icon.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import { projects } from "../../data/projects";
+
+interface Props {
+  limit?: number;
+  title?: string;
+  lead?: string;
+  showAllLink?: boolean;
+}
+
+const {
+  limit,
+  title = "Trabajo que habla por sí mismo.",
+  lead = "Una selección de sitios, sistemas y productos digitales diseñados y construidos de principio a fin.",
+  showAllLink = false,
+} = Astro.props;
+
+const visibleProjects = typeof limit === "number" ? projects.slice(0, limit) : projects;
+const hasMore = projects.length > visibleProjects.length;
 ---
 
 <section id="proyectos" class="py-24 sm:py-32" aria-labelledby="proyectos-title">
   <div class="container-x">
     <SectionHeading id="proyectos-title" eyebrow="Proyectos">
-      <Fragment slot="title">Trabajo que habla por sí mismo.</Fragment>
-      <Fragment slot="lead">
-        Una selección de sitios, sistemas y productos digitales diseñados y construidos de principio
-        a fin.
-      </Fragment>
+      <Fragment slot="title">{title}</Fragment>
+      <Fragment slot="lead">{lead}</Fragment>
     </SectionHeading>
 
     {
-      projects.length > 0 ? (
-        <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:mt-16">
-          {projects.map((project, index) => (
-            <li data-reveal data-reveal-delay={(index * 0.08).toFixed(2)}>
-              <ProjectCard {...project} />
-            </li>
-          ))}
-        </ul>
+      visibleProjects.length > 0 ? (
+        <>
+          <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:mt-16">
+            {visibleProjects.map((project, index) => (
+              <li data-reveal data-reveal-delay={(index * 0.08).toFixed(2)}>
+                <CardProject {...project} />
+              </li>
+            ))}
+          </ul>
+
+          {showAllLink && hasMore && (
+            <div class="mt-10 flex justify-center" data-reveal>
+              <ButtonLink href="/proyectos" variant="ghost">
+                Ver todos los proyectos
+                <Icon name="arrow" class="h-4 w-4" />
+              </ButtonLink>
+            </div>
+          )}
+        </>
       ) : (
         <div
           class="mt-12 grid gap-8 rounded-2xl border border-dashed border-line bg-night-2 p-8 md:grid-cols-[1fr_auto] md:items-center md:p-10"
@@ -41,8 +67,8 @@ import { projects } from "../../data/projects";
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <ButtonLink href="#servicios" variant="ghost">Ver servicios</ButtonLink>
-            <ButtonLink href="#contacto">Hablemos</ButtonLink>
+            <ButtonLink href="/#servicios" variant="ghost">Ver servicios</ButtonLink>
+            <ButtonLink href="/#contacto">Hablemos</ButtonLink>
           </div>
         </div>
       )

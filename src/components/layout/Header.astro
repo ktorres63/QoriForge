@@ -9,7 +9,7 @@ import { NAV_LINKS, SITE } from "../../consts";
   class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 data-[scrolled=true]:border-b data-[scrolled=true]:border-line data-[scrolled=true]:bg-night/95 data-[scrolled=true]:backdrop-blur-md"
 >
   <div class="container-x flex h-16 items-center justify-between gap-6">
-    <a href="#inicio" class="flex items-center gap-3 font-semibold tracking-tight">
+    <a href="/#inicio" class="flex items-center gap-3 font-semibold tracking-tight">
       <Logo variant="light" class="h-10 w-[33px]" />
       <span>{SITE.name}</span>
     </a>
@@ -25,7 +25,7 @@ import { NAV_LINKS, SITE } from "../../consts";
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href="#contacto" class="btn btn-ghost hidden min-h-10 px-5 md:inline-flex">Hablemos</a>
+      <a href="/#contacto" class="btn btn-ghost hidden min-h-10 px-5 md:inline-flex">Hablemos</a>
       <button
         id="menu-button"
         type="button"
@@ -53,7 +53,7 @@ import { NAV_LINKS, SITE } from "../../consts";
           </a>
         ))
       }
-      <a href="#contacto" class="btn btn-primary mt-8">Hablemos</a>
+      <a href="/#contacto" class="btn btn-primary mt-8">Hablemos</a>
       <a href={`mailto:${SITE.email}`} class="mt-6 text-sm text-ash transition-colors duration-300 hover:text-cream">
         {SITE.email}
       </a>

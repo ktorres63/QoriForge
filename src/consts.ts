@@ -7,15 +7,20 @@ export const SITE = {
   email: "hola@qoriforge.com",
   /** Enlaces sociales; ajusta los handles si cambian. */
   social: {
-    facebook: "https://www.facebook.com/",
+    facebook: "https://www.facebook.com/profile.php?id=61595055997006",
     instagram: "https://www.instagram.com/",
+  },
+  /** WhatsApp: número internacional sin signos ni espacios. */
+  whatsapp: {
+    number: "51986233272",
+    display: "+51 986 233 272",
   },
 } as const;
 
 /** Navegación principal (anclas de la página de inicio). */
 export const NAV_LINKS = [
-  { href: "#servicios", label: "Servicios" },
-  { href: "#proyectos", label: "Proyectos" },
-  { href: "#proceso", label: "Proceso" },
-  { href: "#estudio", label: "Estudio" },
+  { href: "/#servicios", label: "Servicios" },
+  { href: "/proyectos", label: "Proyectos" },
+  { href: "/#proceso", label: "Proceso" },
+  { href: "/#estudio", label: "Estudio" },
 ] as const;

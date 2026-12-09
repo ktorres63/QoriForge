@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Projects from "../components/sections/Projects.astro";
+---
+
+<Layout
+  title="Proyectos · QoriForge"
+  description="Proyectos de QoriForge: sitios web, sistemas y productos digitales diseñados y construidos de principio a fin."
+>
+  <Header />
+  <main id="contenido">
+    <Projects
+      title="Todos los proyectos."
+      lead="Sitios, sistemas y productos digitales diseñados y construidos de principio a fin."
+    />
+  </main>
+  <Footer />
+</Layout>

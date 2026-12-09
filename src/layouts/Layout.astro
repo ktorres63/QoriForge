@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { SITE } from "../consts";
 import ParticleBackground from "../components/layout/ParticleBackground.astro";
+import WhatsAppButton from "../components/ui/WhatsAppButton.astro";
 
 interface Props {
   title?: string;
@@ -25,7 +26,8 @@ const { title = SITE.title, description = SITE.description } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es" />
-    <link rel="icon" type="image/png" href="/favicon-light.png" />
+    <link rel="icon" type="image/png" href="/icons/favicon-light.png" />
+    <link rel="icon" href="/icons/favicon.ico" sizes="any" />
     <!-- Marca que JavaScript está activo antes del primer pintado (evita parpadeos en las animaciones). -->
     <script is:inline>
       document.documentElement.classList.add("js");
@@ -37,6 +39,7 @@ const { title = SITE.title, description = SITE.description } = Astro.props;
       <a href="#contenido" class="skip-link">Saltar al contenido</a>
       <slot />
     </div>
+    <WhatsAppButton />
     <script>
       import "../scripts/animations";
     </script>

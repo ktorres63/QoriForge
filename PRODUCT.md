@@ -24,6 +24,8 @@ Precisión de ingeniería y diseño con identidad andina sutil. La propuesta dec
 
 El sitio presenta servicios, proyectos, proceso de trabajo, valores del estudio y contacto. La sección de Proyectos está preparada para incorporar casos reales; no debe mostrar proyectos inventados mientras no existan datos confirmados.
 
+Canal de contacto confirmado: WhatsApp `+51 986 233 272`. El email `hola@qoriforge.com` sigue siendo provisional.
+
 El stack actual es Astro, Tailwind CSS, TypeScript, GSAP y Three.js para el fondo interactivo de partículas. El idioma público del sitio es español.
 
 ## Capabilities and Constraints
@@ -45,7 +47,7 @@ Restricciones y hechos pendientes:
 ## Brand Commitments
 
 - Nombre: QoriForge.
-- Logo original: `public/LogoQoriForge.png`. Debe usarse sin recrearlo, sustituirlo ni deformarlo, conservando sus proporciones.
+- Logo original: `public/images/brand/logo-qoriforge.png`. Debe usarse sin recrearlo, sustituirlo ni deformarlo, conservando sus proporciones.
 - Paleta declarada: fondo principal `#111214`, fondo secundario `#191A1D`, texto principal `#F5F3EF`, texto secundario `#A3A3A3`, acento dorado `#B8944E` y bordes sutiles `rgba(255,255,255,0.10)`.
 - Dirección visual: oscura, sofisticada, minimalista, con dorado usado con moderación y geometría andina sutil.
 - Referencia vinculante para el Hero: tipografía y composición del Hero de Hanusek Studio (Inter Tight, Inter y Geist Mono), adaptadas a la paleta, el contenido y la geometría andina de QoriForge.
@@ -55,11 +57,11 @@ Restricciones y hechos pendientes:
 ## Evidence on Hand
 
 - `AGENTS.md`: objetivos del proyecto, stack, paleta, reglas de marca y directrices de calidad.
-- `public/LogoQoriForge.png`: logo original proporcionado.
-- `public/LogoQoriForge-light.png`: variante blanca del logo para fondos oscuros.
-- `public/favicon-light.png`: favicon cuadrado derivado de la variante blanca.
+- `public/images/brand/logo-qoriforge.png`: logo original proporcionado.
+- `public/images/brand/logo-qoriforge-light.png`: variante blanca del logo para fondos oscuros.
+- `public/icons/favicon-light.png`: favicon cuadrado derivado de la variante blanca.
 - `src/`: implementación existente con Hero, Servicios, Proyectos, Proceso, Estudio, Contacto y fondo de partículas interactivo.
-- `public/videoQoriForge.mp4`: video de marca usado como pieza lateral del Hero, con póster generado desde el propio video.
+- `public/media/qoriforge-hero.mp4`: video de marca usado como pieza lateral del Hero, con póster generado desde el propio video.
 - No existen pruebas sociales, casos de estudio, métricas de rendimiento propias ni contenido de clientes reales en el repositorio.
 
 ## Product Principles

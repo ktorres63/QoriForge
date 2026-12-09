@@ -1,5 +1,4 @@
 ---
-import Icon from "../ui/Icon.astro";
 import Logo from "../ui/Logo.astro";
 import SocialIcon from "../ui/SocialIcon.astro";
 import { NAV_LINKS, SITE } from "../../consts";
@@ -12,7 +11,7 @@ const year = new Date().getFullYear();
 
   <div class="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
-      <a href="#inicio" class="inline-flex items-center gap-3 font-semibold tracking-tight">
+      <a href="/#inicio" class="inline-flex items-center gap-3 font-semibold tracking-tight">
         <Logo class="h-11 w-11" />
         <span>{SITE.name}</span>
       </a>
@@ -30,7 +29,7 @@ const year = new Date().getFullYear();
           </a>
         ))
       }
-      <a href="#contacto" class="text-ash transition-colors duration-300 hover:text-cream">Contacto</a>
+      <a href="/#contacto" class="text-ash transition-colors duration-300 hover:text-cream">Contacto</a>
     </nav>
 
     <div class="flex flex-col items-start gap-3 text-sm">
@@ -58,14 +57,16 @@ const year = new Date().getFullYear();
           <SocialIcon name="instagram" class="h-4 w-4" />
         </a>
         <a
-          href={`mailto:${SITE.email}`}
+          href={`https://wa.me/${SITE.whatsapp.number}`}
+          target="_blank"
+          rel="noopener noreferrer"
           class="footer-social"
-          aria-label="Enviar correo a QoriForge"
+          aria-label={`Escríbenos por WhatsApp al ${SITE.whatsapp.display}`}
         >
-          <Icon name="mail" class="h-4 w-4" />
+          <SocialIcon name="whatsapp" class="h-4 w-4" />
         </a>
       </div>
-      <a href="#inicio" class="text-ash transition-colors duration-300 hover:text-cream">Volver arriba ↑</a>
+      <a href="/#inicio" class="text-ash transition-colors duration-300 hover:text-cream">Volver arriba ↑</a>
     </div>
   </div>
 

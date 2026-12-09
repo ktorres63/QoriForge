@@ -29,11 +29,11 @@ import ButtonLink from "../ui/ButtonLink.astro";
           loop
           playsinline
           preload="metadata"
-          poster="/videoQoriForge-poster.jpg"
+          poster="/media/qoriforge-hero-poster.jpg"
           aria-hidden="true"
           tabindex="-1"
         >
-          <source src="/videoQoriForge.mp4" type="video/mp4" />
+          <source src="/media/qoriforge-hero.mp4" type="video/mp4" />
         </video>
       </div>
 
@@ -47,7 +47,7 @@ import ButtonLink from "../ui/ButtonLink.astro";
           <ButtonLink href="#contacto">
             Empezar un proyecto
           </ButtonLink>
-          <ButtonLink href="#proyectos" variant="ghost">
+          <ButtonLink href="/proyectos" variant="ghost">
             Explorar Proyectos
           </ButtonLink>
         </div>
@@ -368,7 +368,7 @@ import ButtonLink from "../ui/ButtonLink.astro";
     }
 
     .hero-media {
-      background: url("/videoQoriForge-poster.jpg") center / cover no-repeat;
+      background: url("/media/qoriforge-hero-poster.jpg") center / cover no-repeat;
       transform: scaleX(-1);
     }
 
