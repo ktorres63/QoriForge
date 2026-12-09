@@ -1,11 +1,12 @@
 ---
+import { Menu as MenuIcon, X as CloseIcon } from "@lucide/astro";
 import Logo from "../ui/Logo.astro";
 import { NAV_LINKS, SITE } from "../../consts";
 ---
 
 <header
   id="site-header"
-  class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 data-[scrolled=true]:border-b data-[scrolled=true]:border-line data-[scrolled=true]:bg-night/80 data-[scrolled=true]:backdrop-blur-md"
+  class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 data-[scrolled=true]:border-b data-[scrolled=true]:border-line data-[scrolled=true]:bg-night/95 data-[scrolled=true]:backdrop-blur-md"
 >
   <div class="container-x flex h-16 items-center justify-between gap-6">
     <a href="#inicio" class="flex items-center gap-3 font-semibold tracking-tight">
@@ -28,15 +29,13 @@ import { NAV_LINKS, SITE } from "../../consts";
       <button
         id="menu-button"
         type="button"
-        class="relative flex h-11 w-11 items-center justify-center md:hidden"
+        class="group relative flex h-11 w-11 items-center justify-center md:hidden"
         aria-expanded="false"
         aria-controls="site-menu"
-        aria-label="Menú"
+        aria-label="Abrir menú"
       >
-        <span class="relative block h-3.5 w-5" aria-hidden="true">
-          <span class="menu-bar top-0"></span>
-          <span class="menu-bar bottom-0"></span>
-        </span>
+        <MenuIcon class="h-5 w-5 group-aria-expanded:hidden" stroke-width={1.75} aria-hidden="true" />
+        <CloseIcon class="hidden h-5 w-5 group-aria-expanded:block" stroke-width={1.75} aria-hidden="true" />
       </button>
     </div>
   </div>
@@ -61,39 +60,6 @@ import { NAV_LINKS, SITE } from "../../consts";
     </nav>
   </div>
 </header>
-
-<style>
-  /* Icono del botón de menú: dos barras que forman una "X" al abrir */
-  .menu-bar {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 1.5px;
-    border-radius: 2px;
-    background-color: currentColor;
-    transition:
-      transform 0.3s ease,
-      top 0.3s ease;
-  }
-
-  [aria-expanded="true"] .menu-bar {
-    top: calc(50% - 0.75px);
-  }
-
-  [aria-expanded="true"] .menu-bar:first-child {
-    transform: rotate(45deg);
-  }
-
-  [aria-expanded="true"] .menu-bar:last-child {
-    transform: rotate(-45deg);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .menu-bar {
-      transition: none;
-    }
-  }
-</style>
 
 <script>
   const header = document.getElementById("site-header");
@@ -123,6 +89,7 @@ import { NAV_LINKS, SITE } from "../../consts";
     const setOpen = (open: boolean) => {
       menu.hidden = !open;
       button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
       document.documentElement.classList.toggle("menu-open", open);
     };
 

@@ -1,0 +1,104 @@
+---
+import "../../styles/fonts.css";
+import Icon from "./Icon.astro";
+
+type ServiceIcon = "layout" | "bolt" | "grid" | "layers" | "gauge" | "shield";
+
+interface Props {
+  index: number;
+  eyebrow: string;
+  title: string;
+  text: string;
+  tags: string[];
+  image: string;
+  href: string;
+  icon: ServiceIcon;
+  /** Texto alternativo; vacío cuando la ilustración es decorativa. */
+  alt?: string;
+}
+
+const {
+  index,
+  eyebrow,
+  title,
+  text,
+  tags,
+  image,
+  href,
+  icon,
+  alt = "",
+} = Astro.props;
+
+const number = String(index).padStart(2, "0");
+---
+
+<article
+  class="group overflow-hidden rounded-2xl border border-line bg-night-2 transition-colors duration-300 hover:border-gold/40"
+>
+  <div class="grid lg:grid-cols-[1.08fr_0.92fr]">
+    <div class="flex flex-col p-6 sm:p-8 lg:min-h-[34rem] lg:p-10">
+      <p class="service-meta flex items-center gap-3 text-[11px] tracking-[0.18em] uppercase text-gold">
+        <span class="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true"></span>
+        {number} — {eyebrow}
+      </p>
+
+      <div class="mt-8 flex items-center gap-4">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line text-gold">
+          <Icon name={icon} class="h-6 w-6" />
+        </span>
+        <h3 class="service-title text-3xl font-semibold tracking-tight text-cream sm:text-4xl">{title}</h3>
+      </div>
+
+      <p class="service-copy mt-6 max-w-md text-base leading-relaxed text-ash">{text}</p>
+
+      <ul class="mt-8 flex flex-wrap gap-2">
+        {
+          tags.map((tag) => (
+            <li class="service-meta rounded-md border border-line bg-night/40 px-3 py-1.5 text-[11px] tracking-wider uppercase text-ash">
+              {tag}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-auto pt-9">
+        <div class="border-t border-line pt-6">
+          <a
+            href={href}
+            aria-label={`Solicitar propuesta para ${title}`}
+            class="service-copy inline-flex items-center gap-2 text-sm font-medium text-gold transition-colors duration-300 hover:text-cream"
+          >
+            Solicitar propuesta
+            <Icon name="arrow" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative min-h-[18rem] overflow-hidden border-t border-line bg-night sm:min-h-[22rem] lg:min-h-full lg:border-t-0 lg:border-l">
+      <img
+        src={image}
+        alt={alt}
+        width="1344"
+        height="756"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full scale-[1.12] object-cover object-center transition-transform duration-700 group-hover:scale-[1.16]"
+      />
+    </div>
+  </div>
+</article>
+
+<style>
+  .service-title {
+    font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  }
+
+  .service-copy {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  .service-meta {
+    font-family: "Geist Mono", ui-monospace, monospace;
+  }
+</style>

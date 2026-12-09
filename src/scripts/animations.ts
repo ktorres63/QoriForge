@@ -1,7 +1,8 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 /**
  * Animaciones de QoriForge.
@@ -47,6 +48,154 @@ function initAnimations(): void {
         },
       );
     });
+  });
+
+  // Móvil: revelado vertical de cada tarjeta en la lista.
+  mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+    gsap.utils.toArray<HTMLElement>("[data-service-card]").forEach((card) => {
+      gsap.fromTo(
+        card,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: { trigger: card, start: "top 86%", once: true },
+        },
+      );
+    });
+  });
+
+  // Escritorio: carrusel horizontal fijado, con controles y navegación por teclado.
+  mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    const stage = document.querySelector<HTMLElement>("[data-services-stage]");
+    const heading = document.querySelector<HTMLElement>("[data-services-heading]");
+    const viewport = document.querySelector<HTMLElement>("[data-services-viewport]");
+    const track = document.querySelector<HTMLElement>("[data-services-track]");
+    const controls = document.querySelector<HTMLElement>("[data-services-controls]");
+    const prev = document.querySelector<HTMLButtonElement>("[data-services-prev]");
+    const next = document.querySelector<HTMLButtonElement>("[data-services-next]");
+    const current = document.querySelector<HTMLElement>("[data-services-current]");
+    const dots = gsap.utils.toArray<HTMLButtonElement>("[data-services-dot]");
+    const slides = gsap.utils.toArray<HTMLElement>("[data-service-card]");
+
+    if (!stage || !viewport || !track || slides.length < 2) return;
+
+    let activeIndex = 0;
+    let trigger: ScrollTrigger | undefined;
+
+    const updateUI = (index: number) => {
+      activeIndex = Math.max(0, Math.min(slides.length - 1, index));
+
+      slides.forEach((slide, slideIndex) => {
+        const isActive = slideIndex === activeIndex;
+        slide.toggleAttribute("inert", !isActive);
+        slide.setAttribute("aria-hidden", String(!isActive));
+      });
+
+      if (current) current.textContent = String(activeIndex + 1).padStart(2, "0");
+      if (prev) prev.disabled = activeIndex === 0;
+      if (next) next.disabled = activeIndex === slides.length - 1;
+      dots.forEach((dot, dotIndex) => {
+        dot.setAttribute("aria-current", String(dotIndex === activeIndex));
+      });
+    };
+
+    const goTo = (index: number) => {
+      if (!trigger) return;
+      const targetIndex = Math.max(0, Math.min(slides.length - 1, index));
+      const progress = targetIndex / (slides.length - 1);
+      const targetScroll = trigger.start + (trigger.end - trigger.start) * progress;
+
+      gsap.to(window, {
+        scrollTo: targetScroll,
+        duration: 0.7,
+        ease: "power2.inOut",
+      });
+    };
+
+    const goPrev = () => goTo(activeIndex - 1);
+    const goNext = () => goTo(activeIndex + 1);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const isPinned = !!trigger?.isActive && stageRect.top >= 0 && stageRect.top < window.innerHeight;
+      if (!isPinned) return;
+
+      const focused = document.activeElement;
+      const isInCarousel =
+        focused === document.body ||
+        (focused instanceof Node && (!!controls?.contains(focused) || !!viewport.contains(focused)));
+
+      if (!isInCarousel) return;
+
+      event.preventDefault();
+      goTo(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
+    };
+
+    const dotHandlers = dots.map((dot, index) => {
+      const handler = () => goTo(index);
+      dot.addEventListener("click", handler);
+      return { dot, handler };
+    });
+
+    prev?.addEventListener("click", goPrev);
+    next?.addEventListener("click", goNext);
+    window.addEventListener("keydown", onKeyDown);
+
+    gsap.set(slides, { opacity: 1, xPercent: 0 });
+    updateUI(0);
+
+    if (heading) {
+      gsap.to(heading, {
+        opacity: 0,
+        y: -24,
+        ease: "none",
+        scrollTrigger: {
+          trigger: stage,
+          start: "top 75%",
+          end: "top 30%",
+          scrub: true,
+        },
+      });
+    }
+
+    const tween = gsap.to(track, {
+      x: () => -(track.scrollWidth - viewport.clientWidth),
+      ease: "none",
+      scrollTrigger: {
+        trigger: stage,
+        start: "center 54%",
+        end: () => `+=${(slides.length - 1) * window.innerHeight * 0.8}`,
+        pin: true,
+        scrub: 0.6,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          updateUI(Math.round(self.progress * (slides.length - 1)));
+        },
+        onRefresh: (self) => {
+          updateUI(Math.round(self.progress * (slides.length - 1)));
+        },
+      },
+    });
+
+    trigger = tween.scrollTrigger;
+
+    return () => {
+      prev?.removeEventListener("click", goPrev);
+      next?.removeEventListener("click", goNext);
+      window.removeEventListener("keydown", onKeyDown);
+      dotHandlers.forEach(({ dot, handler }) => dot.removeEventListener("click", handler));
+      slides.forEach((slide) => {
+        slide.removeAttribute("inert");
+        slide.removeAttribute("aria-hidden");
+      });
+      gsap.killTweensOf(window);
+    };
   });
 
   // Línea de progreso del proceso (solo escritorio y con movimiento permitido)

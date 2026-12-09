@@ -147,6 +147,12 @@
     }
   }
 
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    html.js [data-service-card] {
+      opacity: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
