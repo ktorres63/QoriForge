@@ -1,5 +1,7 @@
 ---
+import Icon from "../ui/Icon.astro";
 import Logo from "../ui/Logo.astro";
+import SocialIcon from "../ui/SocialIcon.astro";
 import { NAV_LINKS, SITE } from "../../consts";
 
 const year = new Date().getFullYear();
@@ -36,6 +38,33 @@ const year = new Date().getFullYear();
       <a href={`mailto:${SITE.email}`} class="text-ash transition-colors duration-300 hover:text-cream">
         {SITE.email}
       </a>
+      <div class="flex items-center gap-2" role="group" aria-label="Redes sociales">
+        <a
+          href={SITE.social.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-social"
+          aria-label="QoriForge en Facebook"
+        >
+          <SocialIcon name="facebook" class="h-4 w-4" />
+        </a>
+        <a
+          href={SITE.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-social"
+          aria-label="QoriForge en Instagram"
+        >
+          <SocialIcon name="instagram" class="h-4 w-4" />
+        </a>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="footer-social"
+          aria-label="Enviar correo a QoriForge"
+        >
+          <Icon name="mail" class="h-4 w-4" />
+        </a>
+      </div>
       <a href="#inicio" class="text-ash transition-colors duration-300 hover:text-cream">Volver arriba ↑</a>
     </div>
   </div>
@@ -47,3 +76,24 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-social {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    color: var(--color-ash);
+    transition:
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .footer-social:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+</style>

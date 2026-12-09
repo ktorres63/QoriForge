@@ -22,7 +22,7 @@ Precisión de ingeniería y diseño con identidad andina sutil. La propuesta dec
 
 ## Operating Context
 
-El sitio presenta servicios, proceso de trabajo, stack tecnológico, valores del estudio y contacto. El proceso declarado es: descubrir, diseñar, forjar, pulir, lanzar y cuidar.
+El sitio presenta servicios, proyectos, proceso de trabajo, valores del estudio y contacto. La sección de Proyectos está preparada para incorporar casos reales; no debe mostrar proyectos inventados mientras no existan datos confirmados.
 
 El stack actual es Astro, Tailwind CSS, TypeScript, GSAP y Three.js para el fondo interactivo de partículas. El idioma público del sitio es español.
 
@@ -58,7 +58,7 @@ Restricciones y hechos pendientes:
 - `public/LogoQoriForge.png`: logo original proporcionado.
 - `public/LogoQoriForge-light.png`: variante blanca del logo para fondos oscuros.
 - `public/favicon-light.png`: favicon cuadrado derivado de la variante blanca.
-- `src/`: implementación existente con Hero, Servicios, Proceso, Stack, Estudio, Contacto y fondo de partículas interactivo.
+- `src/`: implementación existente con Hero, Servicios, Proyectos, Proceso, Estudio, Contacto y fondo de partículas interactivo.
 - `public/videoQoriForge.mp4`: video de marca usado como pieza lateral del Hero, con póster generado desde el propio video.
 - No existen pruebas sociales, casos de estudio, métricas de rendimiento propias ni contenido de clientes reales en el repositorio.
 
