@@ -3,8 +3,6 @@ export const SITE = {
   title: "QoriForge · Desarrollo web con precisión e identidad",
   description:
     "Diseñamos y construimos sitios y aplicaciones web rápidos, accesibles y hechos a medida, con precisión de ingeniería y una identidad andina sutil.",
-  /** Dirección de contacto que se muestra en el sitio. */
-  email: "hola@qoriforge.com",
   /** Enlaces sociales; ajusta los handles si cambian. */
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61595055997006",

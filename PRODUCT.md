@@ -24,7 +24,7 @@ Precisión de ingeniería y diseño con identidad andina sutil. La propuesta dec
 
 El sitio presenta servicios, proyectos, proceso de trabajo, valores del estudio y contacto. La sección de Proyectos está preparada para incorporar casos reales; no debe mostrar proyectos inventados mientras no existan datos confirmados.
 
-Canal de contacto confirmado: WhatsApp `+51 986 233 272`. El email `hola@qoriforge.com` sigue siendo provisional.
+Canal de contacto confirmado: WhatsApp `+51 986 233 272`. No hay correo público; todo el contacto se realiza por WhatsApp.
 
 El stack actual es Astro, Tailwind CSS, TypeScript, GSAP y Three.js para el fondo interactivo de partículas. El idioma público del sitio es español.
 
@@ -39,10 +39,10 @@ Servicios confirmados por el propietario:
 
 Restricciones y hechos pendientes:
 
-- No se debe mostrar un email público hasta que el propietario proporcione uno. `hola@qoriforge.com` es un placeholder no aprobado.
+- No hay correo público; el contacto se realiza únicamente por WhatsApp.
 - La web actual contiene servicios adicionales de rendimiento/SEO técnico y mantenimiento/soporte que no están confirmados como oferta activa. No deben tratarse como hechos de producto sin aprobación.
 - No hay precios, plazos, testimonios, casos de éxito, clientes ni métricas reales confirmadas. No se deben inventar.
-- El formulario de contacto actual prepara un correo con `mailto:`; no constituye un envío real a un buzón verificado.
+- El formulario de contacto prepara un mensaje de WhatsApp; no envía correos.
 
 ## Brand Commitments
 
@@ -78,7 +78,6 @@ La web debe funcionar en escritorio, tablet y móvil, seguir buenas prácticas d
 
 ## Open Decisions
 
-- Email o canal público de contacto.
 - Sectores y mercado geográfico prioritario.
 - Servicios adicionales que realmente se ofrecen.
 - Casos de estudio, testimonios u otra prueba social real.

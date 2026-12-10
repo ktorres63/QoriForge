@@ -1,10 +1,18 @@
 ---
-import ButtonLink from "../ui/ButtonLink.astro";
 import Icon from "../ui/Icon.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
+import SocialIcon from "../ui/SocialIcon.astro";
 import { SITE } from "../../consts";
 
-const tips = ["Qué quieres conseguir con el proyecto", "Tu plazo y tu presupuesto orientativo", "Referencias que te gusten o que no"];
+const tips = [
+  "Qué quieres conseguir con el proyecto",
+  "Tu plazo y tu presupuesto orientativo",
+  "Referencias que te gusten o que no",
+];
+
+const whatsappHref = `https://wa.me/${SITE.whatsapp.number}?text=${encodeURIComponent(
+  "Hola QoriForge, quiero hablar sobre un proyecto.",
+)}`;
 ---
 
 <section id="contacto" class="relative border-t border-line bg-night-2/80 py-24 sm:py-32" aria-labelledby="contacto-title">
@@ -15,15 +23,20 @@ const tips = ["Qué quieres conseguir con el proyecto", "Tu plazo y tu presupues
       <SectionHeading id="contacto-title" eyebrow="Contacto">
         <Fragment slot="title">¿Tienes un proyecto en mente?</Fragment>
         <Fragment slot="lead">
-          Cuéntanos qué necesitas y hablemos de cómo hacerlo realidad.
+          Cuéntanos qué necesitas y hablemos por WhatsApp.
         </Fragment>
       </SectionHeading>
 
       <div class="mt-10 space-y-6" data-reveal>
-        <ButtonLink href={`mailto:${SITE.email}`}>
-          <Icon name="mail" class="h-4 w-4" />
-          {SITE.email}
-        </ButtonLink>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          <SocialIcon name="whatsapp" class="h-4 w-4" />
+          WhatsApp · {SITE.whatsapp.display}
+        </a>
         <div>
           <p class="font-mono text-xs tracking-[0.18em] uppercase text-gold">Para agilizar, incluye</p>
           <ul class="mt-4 space-y-2 text-sm text-ash">
@@ -43,30 +56,27 @@ const tips = ["Qué quieres conseguir con el proyecto", "Tu plazo y tu presupues
     <form
       id="contact-form"
       class="rounded-2xl border border-line p-6 sm:p-8"
-      data-email={SITE.email}
+      data-whatsapp={SITE.whatsapp.number}
+      data-whatsapp-display={SITE.whatsapp.display}
       data-reveal
       data-reveal-delay="0.1"
     >
-      <div class="grid gap-7 sm:grid-cols-2">
+      <div class="grid gap-7">
         <label class="flex flex-col gap-2">
           <span class="font-mono text-xs tracking-[0.18em] uppercase text-ash">Nombre</span>
           <input class="field" type="text" name="name" autocomplete="name" required />
         </label>
         <label class="flex flex-col gap-2">
-          <span class="font-mono text-xs tracking-[0.18em] uppercase text-ash">Correo</span>
-          <input class="field" type="email" name="email" autocomplete="email" required />
-        </label>
-        <label class="flex flex-col gap-2 sm:col-span-2">
           <span class="font-mono text-xs tracking-[0.18em] uppercase text-ash">Tu proyecto</span>
           <textarea class="field min-h-32 resize-y" name="message" rows="4" required></textarea>
         </label>
       </div>
       <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
         <button type="submit" class="btn btn-primary">
-          Enviar mensaje
-          <Icon name="arrow" class="h-4 w-4" />
+          Enviar por WhatsApp
+          <SocialIcon name="whatsapp" class="h-4 w-4" />
         </button>
-        <p class="text-xs text-ash">Al enviar se abrirá tu aplicación de correo con el mensaje listo.</p>
+        <p class="text-xs text-ash">Al enviar se abrirá WhatsApp con el mensaje listo.</p>
       </div>
       <p id="contact-status" class="mt-4 min-h-5 text-sm text-ash" role="status" aria-live="polite"></p>
     </form>
@@ -82,15 +92,18 @@ const tips = ["Qué quieres conseguir con el proyecto", "Tu plazo y tu presupues
       event.preventDefault();
       const data = new FormData(form);
       const name = String(data.get("name") ?? "").trim();
-      const email = String(data.get("email") ?? "").trim();
       const message = String(data.get("message") ?? "").trim();
-      const to = form.dataset.email ?? "";
+      const phone = form.dataset.whatsapp ?? "";
+      const display = form.dataset.whatsappDisplay ?? "";
 
-      const subject = encodeURIComponent(`Proyecto web — ${name}`);
-      const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      const text = `Hola QoriForge, soy ${name}.\n\n${message}`;
+      window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(text)}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
 
-      status.textContent = `Abriendo tu aplicación de correo. Si no se abre, escríbenos a ${to}.`;
+      status.textContent = `Abriendo WhatsApp. Si no se abre, escríbenos al ${display}.`;
     });
   }
 </script>

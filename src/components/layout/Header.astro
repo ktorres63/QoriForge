@@ -54,8 +54,13 @@ import { NAV_LINKS, SITE } from "../../consts";
         ))
       }
       <a href="/#contacto" class="btn btn-primary mt-8">Hablemos</a>
-      <a href={`mailto:${SITE.email}`} class="mt-6 text-sm text-ash transition-colors duration-300 hover:text-cream">
-        {SITE.email}
+      <a
+        href={`https://wa.me/${SITE.whatsapp.number}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 text-sm text-ash transition-colors duration-300 hover:text-cream"
+      >
+        WhatsApp · {SITE.whatsapp.display}
       </a>
     </nav>
   </div>
